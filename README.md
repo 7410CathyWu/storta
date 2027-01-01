@@ -4,6 +4,21 @@ An interactive fiction engine for exploring shared scenes and character paths.
 
 Two characters remember the same encounter. How many times should it appear on a map?
 
+## From a scene to a map
+
+```mermaid
+flowchart TD
+  A[Visible scenes and characters] --> B[Resolve shared scenes]
+  B --> C{Layout}
+  C --> D[Tree]
+  C --> E[Web]
+  D --> F[Graph camera]
+  E --> F
+  F --> G[Screen coordinates]
+```
+
+The host filters undiscovered scenes before layout. The public graph and camera modules receive only visible data. Timeline colour and ripple helpers can be tested independently of the author workspace.
+
 ## Follow a scene
 
 [Story graph](src/storyGraph.ts) creates a single point for each shared fragment. Switch between tree and web layouts without changing what readers have discovered. The caller supplies only the fragments the reader may see.
